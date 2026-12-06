@@ -56,6 +56,7 @@ game_config.tres   遊戲名稱、關卡（Levels）、Credits 名單
 | 製作名單 | 名單寫在 `game_config.tres` 的 Credits（一行一個「職位：名字」） | `core/screens/credits_screen.tscn` |
 | 換場景（有轉場） | `SceneManager.change_scene("res://...")`、`SceneManager.reload()`。**不要直接用 `get_tree().change_scene_to_file()`** | `core/scene_manager/` |
 | BGM／音效 | 場景裡放 `SoundBank` 節點登記名字，`AudioManager.play_bgm("名字")`、`AudioManager.play_sfx("名字")` | `core/audio_manager/` |
+| 音效、畫面震動（Game Feel） | **不用寫程式**：`sound_on_signal.tscn`（音檔直接拖，不用登記）、`screen_shake.tscn` 拖到任何東西底下，檢查器選「跟著爸爸的哪個訊號」。程式裡震：`ScreenShake.shake(強度, 秒數)`。內建 CC0 音效在 `core/game_feel/sounds/` | `core/game_feel/`（[README](../core/game_feel/README.md)） |
 | 存讀檔 | `SaveManager.save({...})`、`SaveManager.load_data()`；`GameSession.game_data` | `core/save_system/` |
 | 分數 | `score_display.tscn` 拖進 CanvasLayer，`add(10)` 加分；group `score` | `core/hud/` |
 | 計時 | `timer_display.tscn`，正數或倒數，倒數到 0 發 `time_up`（可設定時間到就輸／贏） | `core/hud/` |
